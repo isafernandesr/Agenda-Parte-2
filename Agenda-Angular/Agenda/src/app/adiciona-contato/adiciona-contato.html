@@ -1,0 +1,102 @@
+<div class="container mt-5">
+  <div class="text-center mb-4">
+    <h1 class="display-5 fw-bold text-primary">📔 Minha Agenda de Contatos</h1>
+    <p class="text-muted">Gerencie seus contatos de forma simples e rápida</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3">
+          <h5 class="card-title mb-0 fw-semibold">Novo Contato</h5>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="contatoForm" (ngSubmit)="salvarContato()">
+            
+            <div class="mb-3">
+              <label class="form-label fw-medium">Nome Completo</label>
+              <input type="text" class="form-control" placeholder="Ex: Maria Silva" formControlName="nome">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-medium">Telefone</label>
+              <input type="tel" class="form-control" placeholder="Ex: (11) 99999-9999" formControlName="telefone">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-medium">E-mail</label>
+              <input type="email" class="form-control" placeholder="Ex: maria@email.com" formControlName="email">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-medium">Aniversário</label>
+              <input type="date" class="form-control" formControlName="aniversario">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-medium">Tipo de Contato</label>
+              <select class="form-select" formControlName="tipo">
+                <option value="" disabled selected>Selecione uma opção</option>
+                <option value="Amigo">Amigo</option>
+                <option value="Família">Família</option>
+                <option value="Trabalho">Trabalho</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2 fw-bold shadow-sm" [disabled]="contatoForm.invalid">
+              ➕ Salvar Contato
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+          <h5 class="card-title mb-0 fw-semibold">Contatos Salvos</h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-4">Nome</th>
+                  <th>Telefone</th>
+                  <th>E-mail</th>
+                  <th>Aniversário</th>
+                  <th>Tipo</th>
+                  <th class="pe-4">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let contato of listaContatos">
+                  <td class="ps-4 fw-semibold">{{ contato.getNome() }}</td>
+                  <td>{{ contato.getTelefone() }}</td>
+                  <td>{{ contato.getEmail() }}</td>
+                  <td>{{ contato.getAniversario() }}</td>
+                  <td>
+                   <span class="badge text-dark" [ngClass]="getBadgeClass(contato.getTipo())">
+                {{ contato.getTipo() }}
+                  </span>
+                  </td>
+                  <td class="pe-4">
+                    <button class="btn btn-sm btn-outline-danger" (click)="excluir(contato)">
+                      Remover
+                    </button>
+                  </td>
+                </tr>
+
+                <tr *ngIf="listaContatos.length === 0">
+                  <td colspan="6" class="text-center text-muted py-4">
+                    Nenhum contato cadastrado na agenda.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
